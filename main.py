@@ -9,7 +9,7 @@ import os
 LINE = "The test you skip today will introduce itself in production tomorrow \u2014 say hello first, in staging."
 
 
-def resolve_output_path():
+def entry_output_path():
     """Return the entry output path, honouring MAKEFUN_OUTPUT_DIR."""
     base = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     return os.path.join(base, "entry.txt")
@@ -28,7 +28,7 @@ def validate_line(line):
 
 def main():
     line = validate_line(LINE)
-    path = resolve_output_path()
+    path = entry_output_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(line + "\n")
